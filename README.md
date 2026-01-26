@@ -1,3 +1,2 @@
-# NNPTUD-S2
-Lớp NNPTUD-Sáng t2
-Mỗi ngày 1 nhánh
+Pham Minh Phi 
+2280602337
