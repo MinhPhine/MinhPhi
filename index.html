@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Dashboard</title>
+    <meta name="description" content="Dashboard quản lý sản phẩm với tìm kiếm, phân trang và sắp xếp">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Product Dashboard</h1>
+            <p class="subtitle">Quản lý và xem danh sách sản phẩm</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-box">
+                <label for="searchInput">Tìm kiếm:</label>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Nhập tên sản phẩm..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="sort-controls">
+                <button id="sortPriceBtn" class="btn btn-sort">
+                    Giá <span id="priceSortIcon">↕</span>
+                </button>
+                <button id="sortNameBtn" class="btn btn-sort">
+                    Tên <span id="nameSortIcon">↕</span>
+                </button>
+            </div>
+
+            <div class="pagination-size">
+                <label for="pageSize">Hiển thị:</label>
+                <select id="pageSize">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                </select>
+                <span>sản phẩm/trang</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <div id="loadingIndicator" class="loading">Đang tải dữ liệu...</div>
+            <div id="errorMessage" class="error" style="display: none;"></div>
+            
+            <table id="productTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Mô tả</th>
+                        <th>Danh mục</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                    <!-- Products will be rendered here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination-controls">
+            <button id="prevBtn" class="btn btn-pagination">← Trước</button>
+            <span id="pageInfo" class="page-info">Trang 1</span>
+            <button id="nextBtn" class="btn btn-pagination">Sau →</button>
+        </div>
+
+        <div class="footer-info">
+            <p id="totalInfo">Tổng số sản phẩm: 0</p>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
