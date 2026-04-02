@@ -5,7 +5,7 @@ let { userPostValidation, validateResult } =
   require('../utils/validationHandler')
 
 let userController = require("../controllers/users");
-
+let userModel = require("../schemas/users");
 
 router.get("/", async function (req, res, next) {
   let users = await userModel
@@ -77,6 +77,42 @@ router.delete("/:id", async function (req, res, next) {
       return res.status(404).send({ message: "id not found" });
     }
     res.send(updatedItem);
+  } catch (err) {
+    res.status(400).send({ message: err.message });
+  }
+});
+
+router.post("/enable", async function (req, res, next) {
+  try {
+    let { email, username } = req.body;
+    let user = await userModel.findOne({ email, username, isDeleted: false });
+    if (!user) {
+      return res.status(404).send({ message: "Invalid email or username" });
+    }
+    user.status = true;
+    await user.save();
+    
+    // populate role for better response
+    let populated = await userModel.findById(user._id).populate({ path: 'role', select: 'name' });
+    res.send(populated);
+  } catch (err) {
+    res.status(400).send({ message: err.message });
+  }
+});
+
+router.post("/disable", async function (req, res, next) {
+  try {
+    let { email, username } = req.body;
+    let user = await userModel.findOne({ email, username, isDeleted: false });
+    if (!user) {
+      return res.status(404).send({ message: "Invalid email or username" });
+    }
+    user.status = false;
+    await user.save();
+    
+    // populate role for better response
+    let populated = await userModel.findById(user._id).populate({ path: 'role', select: 'name' });
+    res.send(populated);
   } catch (err) {
     res.status(400).send({ message: err.message });
   }
